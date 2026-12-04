@@ -72,10 +72,30 @@ const deleteUserRecord = async (id) => {
     return data;
 };
 
+const createActivityLog = async(
+    action,
+    targetusername
+) => {
+
+    const { error } = await supabase
+        .from('activity_logs')
+        .insert([
+            {
+                action,
+                target_username: targetusername
+            }
+        ]);
+    
+    if (error) {
+        throw error;
+    }
+};
+
 module.exports = {
   findAllUsers,
   createUserRecord,
   findUserById,
   updateUserRecord,
-  deleteUserRecord
+  deleteUserRecord,
+  createActivityLog
 };

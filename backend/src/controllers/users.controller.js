@@ -3,7 +3,8 @@ const {
   createUserRecord,// : createUserService,
   findUserById,
   updateUserRecord,
-  deleteUserRecord
+  deleteUserRecord,
+  createActivityLog
 } = require('../services/users.service');
 
 const getUsers = async (req, res) => {
@@ -24,6 +25,11 @@ const getUsers = async (req, res) => {
 const createUser = async (req, res) => {
     try {
         const newUser = await createUserRecord(req.body);
+        await createActivityLog(
+            'CREATE',
+            req.body.username
+            
+        );
 
         res.status(201).json(newUser);
     } catch (error) {
@@ -85,7 +91,13 @@ const updateUser = async (req, res) => {
             req.body
         );
 
+        await createActivityLog(
+            'UPDATE',
+            req.body.username
+        );
+
         res.status(200).json(updatedUser);
+
     } catch (error) {
         console.error(error);
 
@@ -100,6 +112,11 @@ const deleteUser = async (req, res) => {
     try {
         const deletedUser = await deleteUserRecord(
             req.params.id
+        );
+
+        await createActivityLog(
+            'DELETE',
+            deletedUser.username
         );
 
         res.status(200).json({
