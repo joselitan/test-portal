@@ -130,8 +130,8 @@ async function deleteUser(id) {
     if (!confirmed) {
         return;
     }
-
-    await fetch(
+    try {
+        const response = await fetch(
         `http://localhost:3000/api/users/${id}`,
         {
             method: 'DELETE',
@@ -142,11 +142,28 @@ async function deleteUser(id) {
         }
     );
 
+    if (!response.ok) {
+
+        showToast(
+            'Failed to delete user',
+            'error'
+        );
+        return 
+    }
+
     showToast(
         'User deleted successfully'
     );
 
     loadUsers();
+    } catch (error) {
+        console.error(error);
+        showToast(
+            'Unexpected error',
+            'error'
+        );
+    }
+    
 }
 
 document
