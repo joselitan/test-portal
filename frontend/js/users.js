@@ -252,13 +252,6 @@ document
                         }
                     );
 
-                    // if (!response.ok) {
-                    //     showToast(
-                    //         'Failed to create user',
-                    //         'error'
-                    //     );
-                    //     return;
-                    // }
                     if (!response.ok) {
                         const error = await response.json();
                         console.log(error);
@@ -269,7 +262,7 @@ document
                             )
                         ){
                             showToast(
-                                'Username already exist',
+                                'Username already exists',
                                 'error'
                             );
                             return;
