@@ -10,12 +10,16 @@
         rel="stylesheet">
         
         <link rel="stylesheet" href="../css/navbar.css">
+        <link rel="stylesheet" href="../css/theme.css">
         <link rel="stylesheet" href="../css/users.css">
     </head>
     <body>
         <nav class="navbar">
             <a href="dashboard.html">Dashboard</a>
             <a href="users.html" class="active">Users</a>
+            <button id="themeToggle" class="btn btn-outline-light btn-sm">
+            🌙 Dark Mode
+            </button>
             <a href="#" id="logoutLink">Logout</a>
         </nav>
 
@@ -119,6 +123,7 @@
         </div>
 
         <script src="../js/users.js"></script>
+        <script src="../js/theme.js"></script>
         <div id="toast" class="app-toast hidden"></div>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     </body>
