@@ -3,7 +3,7 @@ body {
     margin: 0;
 }
 
-.container {
+.users-container {
     max-width: 900px;
     margin: auto;
 }
@@ -23,7 +23,7 @@ button {
     cursor: pointer;
 }
 
-.toast {
+.app-toast {
     position: fixed;
 
     top: 20px;
@@ -44,11 +44,11 @@ button {
     transition: opacity 0.3s ease;
 }
 
-.toast-success {
+.app-toast-success {
     background-color: #28a745;
 }
 
-.toast-error {
+.app-toast-error {
     background-color: #dc3545;
 }
 

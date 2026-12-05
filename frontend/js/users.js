@@ -34,7 +34,7 @@ function showToast(message, type = 'success') {
     toast.textContent = message;
 
     toast.className =
-        `toast toast-${type}`;
+        `app-toast app-toast-${type}`;
     
     setTimeout(() => {
 

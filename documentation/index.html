@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Portal - Projektdokumentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">📚 Test Portal Docs</div>
+            <ul class="nav-links">
+                <li><a href="#overview">Översikt</a></li>
+                <li><a href="#teknologi">Teknologi</a></li>
+                <li><a href="#arkitektur">Arkitektur</a></li>
+                <li><a href="#features">Funktioner</a></li>
+                <li><a href="#api">API</a></li>
+                <li><a href="#testning">Testning</a></li>
+                <li><a href="#rekommendationer">Rekommendationer</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Test Portal</h1>
+                <p class="subtitle">En komprehensiv läroplattform för automatiserad testning med Playwright och API-tester</p>
+                <div class="badges">
+                    <span class="badge badge-js">JavaScript/Node.js</span>
+                    <span class="badge badge-typescript">TypeScript</span>
+                    <span class="badge badge-playwright">Playwright</span>
+                    <span class="badge badge-supabase">Supabase</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- OVERVIEW SECTION -->
+        <section id="overview" class="section">
+            <h2>📋 Projektöversikt</h2>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Vad är Test Portal?</h3>
+                    <p>Test Portal är en fullstack-läroplattform designad för att lära ut och praktisera automatiserad testning. Plattformen kombinerar:</p>
+                    <ul>
+                        <li><strong>End-to-End testning</strong> med Playwright</li>
+                        <li><strong>API-testning</strong> med inbyggda HTTP-verktyg</li>
+                        <li><strong>Användarhantering</strong> med rollbaserad åtkomstkontroll (RBAC)</li>
+                        <li><strong>Autentisering</strong> baserad på JWT och Supabase</li>
+                        <li><strong>Filuppladdning</strong> och datalagring</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Målgrupp</h3>
+                    <p>Plattformen är utformad för:</p>
+                    <ul>
+                        <li>Testare som vill lära sig automatisering</li>
+                        <li>Utvecklare som behöver testa sitt kod</li>
+                        <li>QA-engineers som vill förbättra sina färdigheter</li>
+                        <li>Organisationer som vill standardisera testning</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Huvudsyfte</h3>
+                    <p>Att tillhandahålla en praktisk miljö för att:</p>
+                    <ul>
+                        <li>Skriva och köra E2E-tester med Playwright</li>
+                        <li>Automatisera API-testning</li>
+                        <li>Hantera testdata och användarroller</li>
+                        <li>Praktisera säker autentisering och auktorisering</li>
+                        <li>Implementera CRUD-operationer</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Aktuell Status</h3>
+                    <p>Projektet är i <strong>aktiv utveckling</strong> med:</p>
+                    <ul>
+                        <li>✅ Grundläggande CRUD-funktionalitet</li>
+                        <li>✅ Användarautentisering och auktorisering</li>
+                        <li>✅ Rollbaserad åtkomstkontroll</li>
+                        <li>⏳ E2E-tester (parad för implementering)</li>
+                        <li>⏳ API-testrammer</li>
+                        <li>⏳ CI/CD-pipeline</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECHNOLOGY SECTION -->
+        <section id="teknologi" class="section">
+            <h2>🛠️ Teknologistabil</h2>
+            
+            <div class="tech-grid">
+                <div class="tech-category">
+                    <h3>🎯 Frontend</h3>
+                    <div class="tech-list">
+                        <div class="tech-item">
+                            <span class="tech-name">HTML5</span>
+                            <span class="tech-desc">Semantisk markup</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">CSS3</span>
+                            <span class="tech-desc">Responsiv styling</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">JavaScript (ES6+)</span>
+                            <span class="tech-desc">Dynamisk interaktion</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">Fetch API</span>
+                            <span class="tech-desc">HTTP-kommunikation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3>⚙️ Backend</h3>
+                    <div class="tech-list">
+                        <div class="tech-item">
+                            <span class="tech-name">Node.js v18+</span>
+                            <span class="tech-desc">Runtime miljö</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">Express.js v5.3.0</span>
+                            <span class="tech-desc">Web framework</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">JWT (jsonwebtoken)</span>
+                            <span class="tech-desc">Token-baserad autentisering</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">Bcrypt v6.0.0</span>
+                            <span class="tech-desc">Lösenordskryptering</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3>📦 Databas & Lagring</h3>
+                    <div class="tech-list">
+                        <div class="tech-item">
+                            <span class="tech-name">Supabase v2.119.2</span>
+                            <span class="tech-desc">PostgreSQL-baserad backend</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">PostgreSQL</span>
+                            <span class="tech-desc">Relationell databas</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">Environment Variables</span>
+                            <span class="tech-desc">Konfigurationshantering (dotenv)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3>🧪 Testning</h3>
+                    <div class="tech-list">
+                        <div class="tech-item">
+                            <span class="tech-name">Playwright</span>
+                            <span class="tech-desc">E2E-testramverk</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">TypeScript</span>
+                            <span class="tech-desc">Type-safe testning</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">Bruno / Postman</span>
+                            <span class="tech-desc">API-testning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3>🔧 Verktyg & DevOps</h3>
+                    <div class="tech-list">
+                        <div class="tech-item">
+                            <span class="tech-name">Git/GitHub</span>
+                            <span class="tech-desc">Versionskontroll</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">Nodemon</span>
+                            <span class="tech-desc">Auto-reload under utveckling</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">CORS</span>
+                            <span class="tech-desc">Cross-Origin Resource Sharing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3>🔐 Säkerhet</h3>
+                    <div class="tech-list">
+                        <div class="tech-item">
+                            <span class="tech-name">JWT Tokens</span>
+                            <span class="tech-desc">Stateless autentisering</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">RBAC (Role-Based Access Control)</span>
+                            <span class="tech-desc">Rollbaserad auktorisering</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">Password Hashing</span>
+                            <span class="tech-desc">Bcrypt-kryptering</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <strong>🌐 Språk:</strong> Projektet är primärt skrivet i <strong>JavaScript (Node.js)</strong> för backend och <strong>JavaScript (Vanilla)</strong> för frontend, med <strong>TypeScript</strong> för testfiler.
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE SECTION -->
+        <section id="arkitektur" class="section">
+            <h2>🏗️ Arkitektur & Struktur</h2>
+
+            <div class="card">
+                <h3>Projektstruktur</h3>
+                <pre class="code-block">
+test-portal/
+├── backend/                      # Express.js API-server
+│   ├── src/
+│   │   ├── config/              # Konfigurationsfiler
+│   │   │   └── env.js           # Miljövariabler
+│   │   ├── controllers/         # Affärslogik för requests
+│   │   │   ├── auth.controller.js
+│   │   │   ├── users.controller.js
+│   │   │   ├── upload.controller.js
+│   │   │   └── settings.controller.js
+│   │   ├── middleware/          # Express middleware
+│   │   │   ├── auth.js          # JWT-verifikation
+│   │   │   ├── authorize.js     # RBAC-auktorisering
+│   │   │   ├── errorHandler.js  # Felhantering
+│   │   │   └── logger.js        # Loggning
+│   │   ├── routes/              # API-routes
+│   │   │   ├── auth.routes.js
+│   │   │   ├── users.routes.js
+│   │   │   ├── uploads.routes.js
+│   │   │   └── settings.routes.js
+│   │   ├── services/            # Dataalåtkomstlager
+│   │   │   ├── auth.service.js
+│   │   │   ├── users.service.js
+│   │   │   └── supabase.service.js
+│   │   └── server.js            # Express app-setup
+│   ├── package.json
+│   └── .env                     # Hemliga miljövariabler
+│
+├── frontend/                     # Vanilla JavaScript frontend
+│   ├── pages/                   # HTML-sidor
+│   │   ├── login.html
+│   │   ├── dashboard.html
+│   │   ├── users.html
+│   │   ├── settings.html
+│   │   ├── upload.html
+│   │   └── mfa.html
+│   ├── js/                      # JavaScript-logik
+│   │   ├── login.js
+│   │   ├── dashboard.js
+│   │   ├── users.js
+│   │   ├── settings.js
+│   │   └── upload.js
+│   └── css/                     # Styling
+│       ├── main.css
+│       ├── login.css
+│       ├── dashboard.css
+│       ├── navbar.css
+│       └── users.css
+│
+├── tests/                        # Automated testning
+│   ├── e2e/                     # End-to-End tester (Playwright)
+│   │   ├── login.spec.ts
+│   │   ├── mfa.spec.ts
+│   │   ├── settings.spec.ts
+│   │   ├── upload.spec.ts
+│   │   └── user.spec.ts
+│   ├── api/                     # API-tester (REST)
+│   │   ├── auth-api.spec.ts
+│   │   ├── upload-api.spec.ts
+│   │   └── users-api.spec.ts
+│   ├── pages/                   # Page Object Model
+│   │   ├── LoginPage.ts
+│   │   ├── DashboardPage.ts
+│   │   ├── MfaPage.ts
+│   │   ├── UsersPage.ts
+│   │   └── CommonElements.ts
+│   └── fixtures/                # Testdata
+│       └── testData.ts
+│
+├── documentation/               # Denna dokumentation
+│   ├── index.html              # Du är här
+│   └── styles.css              # Styling
+│
+└── package.json                # Root package.json
+                </pre>
+            </div>
+
+            <div class="card">
+                <h3>Arkitekturlag</h3>
+                <div class="architecture-layers">
+                    <div class="layer">
+                        <div class="layer-name">📱 Presentationslager</div>
+                        <div class="layer-desc">HTML/CSS/JavaScript - Frontend UI</div>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="layer">
+                        <div class="layer-name">🌐 API-lager</div>
+                        <div class="layer-desc">Express.js REST API - Endpoints</div>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="layer">
+                        <div class="layer-name">⚙️ Affärslogiklager</div>
+                        <div class="layer-desc">Controllers & Services - Affärsregler</div>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="layer">
+                        <div class="layer-name">🔒 Säkerhetslager</div>
+                        <div class="layer-desc">Middleware - Autentisering & Auktorisering</div>
+                    </div>
+                    <div class="arrow">↓</div>
+                    <div class="layer">
+                        <div class="layer-name">📊 Datalager</div>
+                        <div class="layer-desc">Supabase/PostgreSQL - Datapersistens</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Dataflöde</h3>
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <div class="step-number">1</div>
+                        <div class="step-desc">Användare interagerar med Frontend UI</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">2</div>
+                        <div class="step-desc">JavaScript gör HTTP-request till Backend</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">3</div>
+                        <div class="step-desc">Express Router dirigerar till korrekt Controller</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">4</div>
+                        <div class="step-desc">Middleware verifierar JWT & auktorisering</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">5</div>
+                        <div class="step-desc">Service-lag kommunicerar med Supabase</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">6</div>
+                        <div class="step-desc">Svar returneras till Frontend</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section id="features" class="section">
+            <h2>✨ Funktioner & Möjligheter</h2>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Autentisering</h3>
+                    <ul>
+                        <li>E-mail och lösenord-baserad inloggning</li>
+                        <li>JWT-baserad sessionshantering</li>
+                        <li>Secure password hashing med Bcrypt</li>
+                        <li>MFA-support (Multi-Factor Authentication)</li>
+                        <li>Token refresh-mekanismer</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Användarhantering</h3>
+                    <ul>
+                        <li>CRUD-operationer för användare</li>
+                        <li>Rollbaserad åtkomstkontroll (RBAC)</li>
+                        <li>Admin & Regular User-roller</li>
+                        <li>Användarökning och sökning</li>
+                        <li>Användarprofilhantering</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Dashboard & Statistik</h3>
+                    <ul>
+                        <li>Användaröversikt och statistik</li>
+                        <li>Administratörer & användare tally</li>
+                        <li>Aktivitetsloggning</li>
+                        <li>Realtids-statusuppdateringar</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📤</div>
+                    <h3>Filuppladdning</h3>
+                    <ul>
+                        <li>Filuppladdningshantering</li>
+                        <li>Supabase Storage-integration</li>
+                        <li>Validering av filtyp och storlek</li>
+                        <li>Säker fillagring</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Inställningar</h3>
+                    <ul>
+                        <li>Användarinställningar</li>
+                        <li>Preferenshantering</li>
+                        <li>Systemkonfigurationer</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🧪</div>
+                    <h3>Testramverk</h3>
+                    <ul>
+                        <li>E2E-tester med Playwright</li>
+                        <li>API-tester med TypeScript</li>
+                        <li>Page Object Model implementation</li>
+                        <li>Fixture-baserad testdata</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- API SECTION -->
+        <section id="api" class="section">
+            <h2>🔌 API-Endpoints</h2>
+
+            <div class="card">
+                <h3>Autentisering</h3>
+                <div class="endpoint">
+                    <div class="method post">POST</div>
+                    <div class="path">/api/auth/login</div>
+                    <div class="description">Autentisera användare och få JWT-token</div>
+                    <details>
+                        <summary>Detaljer</summary>
+                        <pre class="code-block">{
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+Response:
+{
+  "success": true,
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}</pre>
+                    </details>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Användarhantering</h3>
+                
+                <div class="endpoint">
+                    <div class="method get">GET</div>
+                    <div class="path">/api/users</div>
+                    <div class="description">Hämta alla användare</div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="method get">GET</div>
+                    <div class="path">/api/users/:id</div>
+                    <div class="description">Hämta specifik användare</div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="method get">GET</div>
+                    <div class="path">/api/users/stats</div>
+                    <div class="description">Hämta användarstatistik</div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="method post">POST</div>
+                    <div class="path">/api/users</div>
+                    <div class="description">Skapa ny användare (kräver autentisering)</div>
+                    <div class="auth">🔒 Kräver: Bearer Token</div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="method put">PUT</div>
+                    <div class="path">/api/users/:id</div>
+                    <div class="description">Uppdatera användare (kräver autentisering)</div>
+                    <div class="auth">🔒 Kräver: Bearer Token</div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="method delete">DELETE</div>
+                    <div class="path">/api/users/:id</div>
+                    <div class="description">Ta bort användare (kräver Admin-roll)</div>
+                    <div class="auth">🔒 Kräver: Bearer Token + Admin</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTING SECTION -->
+        <section id="testning" class="section">
+            <h2>🧪 Testning & Quality Assurance</h2>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h3>E2E-testning med Playwright</h3>
+                    <p>End-to-End tester som validerar användarscenarier:</p>
+                    <ul>
+                        <li><strong>login.spec.ts</strong> - Inloggningsflöde</li>
+                        <li><strong>mfa.spec.ts</strong> - Multi-factor autentisering</li>
+                        <li><strong>settings.spec.ts</strong> - Inställningshantering</li>
+                        <li><strong>upload.spec.ts</strong> - Filuppladdning</li>
+                        <li><strong>user.spec.ts</strong> - Användarhantering</li>
+                    </ul>
+                    <p><strong>Fördelar:</strong> Testar verklig användarinteraktion, identifierar UI-problem, verifierar hela flöden</p>
+                </div>
+
+                <div class="card">
+                    <h3>API-testning</h3>
+                    <p>REST API-tester som validerar backend-funktionalitet:</p>
+                    <ul>
+                        <li><strong>auth-api.spec.ts</strong> - Autentisering & tokens</li>
+                        <li><strong>upload-api.spec.ts</strong> - Filuppladdnings-endpoints</li>
+                        <li><strong>users-api.spec.ts</strong> - CRUD-operationer</li>
+                    </ul>
+                    <p><strong>Fördelar:</strong> Snabb feedback, isolerad testning, valideringar på data-nivå</p>
+                </div>
+
+                <div class="card">
+                    <h3>Page Object Model</h3>
+                    <p>Strukturering av test-code för bättre underhållning:</p>
+                    <ul>
+                        <li><strong>LoginPage.ts</strong> - Inloggningssidd-objekt</li>
+                        <li><strong>DashboardPage.ts</strong> - Dashboard-element</li>
+                        <li><strong>MfaPage.ts</strong> - MFA-formulär</li>
+                        <li><strong>UsersPage.ts</strong> - Användar-hantering</li>
+                        <li><strong>CommonElements.ts</strong> - Delade komponenter</li>
+                    </ul>
+                    <p><strong>Fördelar:</strong> Minskar kod-duplicering, förbättrar läsbarhet, underlättar underhållning</p>
+                </div>
+
+                <div class="card">
+                    <h3>Testdata & Fixtures</h3>
+                    <p>Strukturerad testdata för konsistenta tester:</p>
+                    <ul>
+                        <li>Användardata för olika scenarier</li>
+                        <li>Rollinformation (Admin, User)</li>
+                        <li>Autentiseringstoken</li>
+                        <li>Filuppladdningsdata</li>
+                    </ul>
+                    <p><strong>Fördelar:</strong> Återanvändbar data, enkla att uppdatera, bättre test-isolering</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <strong>🎯 Teststrategi:</strong> Kombinationen av E2E- och API-tester ger ett omfattande täckning. E2E-tester fokuserar på användarupplevelse medan API-tester säkerställer backend-stabilitet.
+            </div>
+        </section>
+
+        <!-- RECOMMENDATIONS SECTION -->
+        <section id="rekommendationer" class="section">
+            <h2>💡 Rekommenderade Förbättringar & Nya Funktioner</h2>
+
+            <div class="recommendations-container">
+                <div class="recommendation-category">
+                    <h3>🔥 Högsta Prioritet - Kritiska Funktioner</h3>
+                    <div class="recommendation-item">
+                        <h4>1. CI/CD Pipeline</h4>
+                        <p>Implementera GitHub Actions eller GitLab CI för automatisk körning av tester på varje commit.</p>
+                        <div class="benefit">Fördelar: Automatiserad testning, tidigare feldetektering, bättre kodkvalitet</div>
+                        <div class="effort">Ansträngning: Medel</div>
+                    </div>
+
+                    <div class="recommendation-item">
+                        <h4>2. Testrapportering</h4>
+                        <p>Lägg till testrapportgenerering (HTML-rapporter med coverage-statistik, Allure Reports).</p>
+                        <div class="benefit">Fördelar: Visuell feedback, test-trend tracking, enklare debugging</div>
+                        <div class="effort">Ansträngning: Låg-Medel</div>
+                    </div>
+
+                    <div class="recommendation-item">
+                        <h4>3. Databaskonfiguration</h4>
+                        <p>Dokumentera och implementera Supabase-schema (migrations, tables, relationships).</p>
+                        <div class="benefit">Fördelar: Reproducerbar setup, versionskontroll för schema, enklare deployment</div>
+                        <div class="effort">Ansträngning: Medel</div>
+                    </div>
+
+                    <div class="recommendation-item">
+                        <h4>4. Komplett Test-Coverage</h4>
+                        <p>Slutför alla testfiler (alla spec.ts-filer är för närvarande tomma). Mål: &gt;80% coverage.</p>
+                        <div class="benefit">Fördelar: Säkerhet, tidigare feldetektering, dokumentation genom tester</div>
+                        <div class="effort">Ansträngning: Högt</div>
+                    </div>
+                </div>
+
+                <div class="recommendation-category">
+                    <h3>⭐ Medium Prioritet - Nya Funktioner</h3>
+                    <div class="recommendation-item">
+                        <h4>5. Logging & Monitoring</h4>
+                        <p>Lägg till strukturerad loggning (Winston, Morgan) och error tracking (Sentry).</p>
+                        <div class="benefit">Fördelar: Enklare debugging, performance monitoring, error tracking i produktion</div>
+                        <div class="effort">Ansträngning: Medel</div>
+                    </div>
+
+                    <div class="recommendation-item">
+                        <h4>6. API-dokumentation</h4>
+                        <p>Implementera Swagger/OpenAPI-dokumentation för API:t.</p>
+                        <div class="benefit">Fördelar: Automatisk dokumentation, interaktiv API-explorer, lättare för frontend-utveckling</div>
+                        <div class="effort">Ansträngning: Låg-Medel</div>
+                    </div>
+
+                    <div class="recommendation-item">
+                        <h4>7. Inputvalidering</h4>
+                        <p>Implementera schema-validering (Zod, Joi) för alla API-endpoints.</p>
+                        <div class="benefit">Fördelar: Säkrare API, konsistent error-hantering, documentation as code</div>
+                        <div class="effort">Ansträngning: Medel</div>
+                    </div>
+
+                    <div class="recommendation-item">
+                        <h4>8. Rate Limiting</h4>
+                        <p>Lägg till rate limiting för att förhindra brute-force-attacker.</p>
+                        <div class="benefit">Fördelar: Säkrare autentisering, skydd mot DoS-attacker</div>
+                        <div class="effort">Ansträngning: Låg</div>
+                    </div>
+                </div>
+
+                <div class="recommendation-category">
+                    <h3>🎨 Låg Prioritet - UX & Polish</h3>
+                    <div class="recommendation-item">
+                        <h4>9. UI/UX Förbättringar</h4>
+                        <p>Modernisera gränssnittet med ett CSS-ramverk (Tailwind, Bootstrap) och förbättrad responsivitet.</p>
+                        <div class="benefit">Fördelar: Bättre användarupplevelse, modern design, mobile-kompatibilitet</div>
+                        <div class="effort">Ansträngning: Medel-Högt</div>
+                    </div>
+
+                    <div class="recommendation-item">
+                        <h4>10. Realtids-uppdateringar</h4>
+                        <p>Implementera WebSocket-stöd för realtids-notifikationer (användaruppdateringar, aktivitetsloggar).</p>
+                        <div class="benefit">Fördelar: Realtids-feedback, bättre användarupplevelse, live collaboration</div>
+                        <div class="effort">Ansträngning: Högt</div>
+                    </div>
+
+                    <div class="recommendation-item">
+                        <h4>11. Dark Mode</h4>
+                        <p>Lägg till dark mode toggle med preferences-lagring.</p>
+                        <div class="benefit">Fördelar: Bättre användarupplevelse, mindre ögnestrain</div>
+                        <div class="effort">Ansträngning: Låg</div>
+                    </div>
+                </div>
+
+                <div class="recommendation-category">
+                    <h3>🚀 Framtida Funktioner - Avancerat</h3>
+                    <div class="recommendation-item">
+                        <h4>12. Microservices-arkitektur</h4>
+                        <p>Dela upp backend i separata services (auth, users, uploads) för bättre skalning.</p>
+                        <div class="benefit">Fördelar: Bättre skalning, oberoende deployment, enklare underhållning</div>
+                        <div class="effort">Ansträngning: Mycket Högt</div>
+                    </div>
+
+                    <div class="recommendation-item">
+                        <h4>13. GraphQL API</h4>
+                        <p>Implementera GraphQL som alternativ till REST API för mer flexibel data-hämtning.</p>
+                        <div class="benefit">Fördelar: Mer flexibel data-hämtning, bättre performance, enklare frontend</div>
+                        <div class="effort">Ansträngning: Högt</div>
+                    </div>
+
+                    <div class="recommendation-item">
+                        <h4>14. Containerisering</h4>
+                        <p>Lägg till Docker-stöd för enklare deployment och miljö-hantering.</p>
+                        <div class="benefit">Fördelar: Konsistent miljö, enklare deployment, enklare skalning</div>
+                        <div class="effort">Ansträngning: Medel</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <strong>📋 Implementeringsordning:</strong> Rekommenderas att implementera funktioner enligt prioritet. Börja med CI/CD och test-coverage för att säkerställa kodkvalitet, följt av API-dokumentation och monitoring för bättre underhållning.
+            </div>
+        </section>
+
+        <!-- QUICK START SECTION -->
+        <section id="getstarted" class="section">
+            <h2>🚀 Snabbstart</h2>
+
+            <div class="card">
+                <h3>Installation & Setup</h3>
+                <pre class="code-block">
+# Klona repositoriet
+git clone https://github.com/joselitan/test-portal.git
+cd test-portal
+
+# Backend setup
+cd backend
+npm install
+cp .env.example .env
+# Uppdatera .env med dina Supabase-credentials
+npm run dev
+
+# Frontend - Öppna i annan terminal
+cd ../frontend
+# Servera med din favorit web-server
+# Exempel: python3 -m http.server 8080
+                </pre>
+            </div>
+
+            <div class="card">
+                <h3>Körning av Tester</h3>
+                <pre class="code-block">
+# E2E-tester med Playwright
+npx playwright test
+
+# API-tester
+npx playwright test tests/api/
+
+# Se test-resultat
+npx playwright show-report
+                </pre>
+            </div>
+
+            <div class="card">
+                <h3>Miljövariabler (.env)</h3>
+                <pre class="code-block">
+# Backend
+PORT=3000
+JWT_SECRET=your_secret_key_here
+
+# Supabase
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_KEY=your_anon_key_here
+
+# Database (om du använder lokal PostgreSQL)
+DATABASE_URL=postgresql://user:password@localhost:5432/test_portal
+                </pre>
+            </div>
+        </section>
+
+        <!-- CONCLUSION -->
+        <section class="section conclusion">
+            <h2>📝 Sammanfattning</h2>
+            <p>Test Portal är en robust, fullstack-läroplattform som kombinerar moderna webbutvecklingsteknik med industristandard-testramverk. Plattformen är utformad för att lära ut och praktisera automatiserad testning, med ett fokus på både E2E- och API-testning.</p>
+            
+            <p><strong>Nyckelstyrkor:</strong></p>
+            <ul>
+                <li>✅ Fullstack-arkitektur med separation av concerns</li>
+                <li>✅ Robust autentisering och auktorisering</li>
+                <li>✅ Modern testram med Playwright</li>
+                <li>✅ RESTful API-design</li>
+                <li>✅ Supabase-integration för skalbar datalagrning</li>
+            </ul>
+
+            <p><strong>Nästa Steg:</strong> Fokusera på att slutföra testfilerna och implementera CI/CD-pipeline för att säkerställa kodkvalitet och automatiserad testning i varje deployment.</p>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Test Portal Documentation. Skapat för lärande och praktisering av automatiserad testning.</p>
+    </footer>
+</body>
+</html>
