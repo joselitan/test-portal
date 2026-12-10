@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installationsguide - Test Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🛠️ Installationsguide</div>
+            <ul class="nav-links">
+                <li><a href="#intro">Introduktion</a></li>
+                <li><a href="#krav">Förutsättningar</a></li>
+                <li><a href="#klona">Klona Repository</a></li>
+                <li><a href="#backend">Backend Setup</a></li>
+                <li><a href="#frontend">Frontend Setup</a></li>
+                <li><a href="#kora">Köra Applikationen</a></li>
+                <li><a href="#testning">Testning</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Installationsguide</h1>
+                <p class="subtitle">Kom igång med Test Portal på bara några minuter</p>
+                <div class="badges">
+                    <span class="badge badge-js">JavaScript/Node.js</span>
+                    <span class="badge badge-playwright">Playwright</span>
+                    <span class="badge badge-supabase">Supabase</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- INTRO SECTION -->
+        <section id="intro" class="section">
+            <h2>📋 Introduktion</h2>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Vad är denna guide?</h3>
+                    <p>Den här guiden hjälper dig att snabbt och enkelt komma igång med Test Portal. Du kommer att kunna:</p>
+                    <ul>
+                        <li>Klona projektet från GitHub</li>
+                        <li>Installera alla nödvändiga beroenden</li>
+                        <li>Konfigurera miljövariabler</li>
+                        <li>Köra både backend och frontend</li>
+                        <li>Testa applikationen</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Vad är Test Portal?</h3>
+                    <p>Test Portal är en fullstack-läroplattform för automatiserad testning med:</p>
+                    <ul>
+                        <li>Express.js backend med JWT-autentisering</li>
+                        <li>Supabase PostgreSQL databas</li>
+                        <li>Vanilla JavaScript frontend</li>
+                        <li>Playwright E2E-tester</li>
+                        <li>Rollbaserad åtkomstkontroll (RBAC)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PREREQUISITES SECTION -->
+        <section id="krav" class="section">
+            <h2>⚙️ Förutsättningar</h2>
+            
+            <div class="prerequisites-grid">
+                <div class="prerequisite-card">
+                    <div class="prerequisite-icon">💾</div>
+                    <h3>Node.js</h3>
+                    <p><strong>Versión:</strong> 18 eller senare</p>
+                    <p>Download: <a href="https://nodejs.org/" target="_blank">nodejs.org</a></p>
+                    <p>Verificera med:</p>
+                    <pre class="code-block">node --version
+npm --version</pre>
+                </div>
+
+                <div class="prerequisite-card">
+                    <div class="prerequisite-icon">☁️</div>
+                    <h3>Supabase Konto</h3>
+                    <p><strong>Type:</strong>Gratis konto</p>
+                    <p>Download: <a href="https://supabase.com/" target="_blank">supabase.com</a></p>
+                    <p>Nödvändigt för att skapa en databas och hämta API-nycklar</p>
+                </div>
+
+                <div class="prerequisite-card">
+                    <div class="prerequisite-icon">💻</div>
+                    <h3>Textredigerare</h3>
+                    <p>Valfri (VS Code rekommenderas)</p>
+                    <p>Download: <a href="https://code.visualstudio.com/" target="_blank">code.visualstudio.com</a></p>
+                </div>
+
+                <div class="prerequisite-card">
+                    <div class="prerequisite-icon">🌐</div>
+                    <h3>Webbläsare</h3>
+                    <p>Modern webbläsare (Chrome, Firefox, Safari, Edge)</p>
+                    <p>För att testa frontend-applikationen</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLONE SECTION -->
+        <section id="klona" class="section">
+            <h2>⬇️ Klona Repository</h2>
+            
+            <div class="card">
+                <h3>Steg 1: Öppna Terminalen</h3>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS Terminal</div>
+                    <div class="os-tab" data-os="windows">Windows CMD</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block">cd /Users/YourName/Desktop
+git clone https://github.com/joselitan/test-portal.git
+cd test-portal</pre>
+                    <p><strong>Varför /Users/YourName/Desktop?</strong> Det är en bekväm plats för utvecklingsprojekt</p>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block">cd %USERPROFILE%\Desktop
+git clone https://github.com/joselitan/test-portal.git
+cd test-portal</pre>
+                    <p><strong>Varför Desktop?</strong> Det är en bekväm plats för utvecklingsprojekt</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Steg 3: Verificera</h3>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS</div>
+                    <div class="os-tab" data-os="windows">Windows</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block">ls -la test-portal</pre>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block">dir test-portal</pre>
+                </div>
+                
+                <p>Du ska se mapparna: <code>backend</code>, <code>frontend</code>, <code>tests</code>, <code>documentation</code></p>
+            </div>
+        </section>
+
+        <!-- BACKEND SETUP SECTION -->
+        <section id="backend" class="section">
+            <h2>🔧 Backend Setup</h2>
+            
+            <div class="card">
+                <h3>Steg 1: Navigera till backend-mappen</h3>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS</div>
+                    <div class="os-tab" data-os="windows">Windows</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block">cd backend</pre>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block">cd backend</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Steg 2: Installera beroenden</h3>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS</div>
+                    <div class="os-tab" data-os="windows">Windows</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block">npm install</pre>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block">npm install</pre>
+                </div>
+                
+                <p>Denna kommando installerar:</p>
+                <ul>
+                    <li>Express.js (web framework)</li>
+                    <li>Supabase JS SDK</li>
+                    <li>JSON Web Token</li>
+                    <li>Bcrypt (lösenordskryptering)</li>
+                    <li>CORS</li>
+                    <li>Dotenv</li>
+                    <li>Nodemon (för utveckling)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Steg 3: Konfigurera miljövariabler</h3>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS</div>
+                    <div class="os-tab" data-os="windows">Windows</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block">cp .env.example .env  # Om .env.example finns
+# Eller skapa manuellt:
+touch .env</pre>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block">copy .env.example .env  # Om .env.example finns
+# Eller skapa manuellt:
+echo. > .env</pre>
+                </div>
+                
+                <h4>Uppdatera .env med din Supabase information:</h4>
+                <pre class="code-block"># Backend
+PORT=3000
+JWT_SECRET=minhemliganyckel här
+
+# Supabase - BYT UT TILL DINA VÄRDEN
+SUPABASE_URL=https://ihtzkvrzogzkziwrgtmr.supabase.co
+SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlodHprdnJ6b2d6a3ppd3JndG1yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMTc0NjIsImV4cCI6MjExMDU5MzQ2Mn0.u9VahKu7P9VinGHMa9GbdZkq0FFoS0U_3CWG05dJzfw</pre>
+
+                <div class="note">
+                    <strong>💡 Notera:</strong> Använd alltid <code>.env</code> för lokala konfigurationer. Det är redan excluded i <code>.gitignore</code> för säkerhet.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Steg 4: Verificera installation</h3>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS</div>
+                    <div class="os-tab" data-os="windows">Windows</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block">npm start</pre>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block">npm start</pre>
+                </div>
+                
+                <p>Du ska se:</p>
+                <pre class="code-block">Server running on port 3000</pre>
+                <p>Tryck <code>Ctrl + C</code> för att stoppa servern.</p>
+            </div>
+        </section>
+
+        <!-- FRONTEND SETUP SECTION -->
+        <section id="frontend" class="section">
+            <h2>🎨 Frontend Setup</h2>
+            
+            <div class="card">
+                <h3>Integrerad Frontend</h3>
+                <p><strong>Notera:</strong> Frontend är redan integrerad i backend-servern via Express.js static middleware. Du behöver inte installera eller konfigurera något separat för frontend.</p>
+                
+                <div class="note">
+                    <strong>💡 Hur det fungerar:</strong> När du kör backend-servern (<code>npm start</code>), servas frontend-filer direkt från backend via Express.js. Du kan öppna <a href="http://localhost:3000">http://localhost:3000</a> i din webbläsare.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Frontend Struktur</h3>
+                <pre class="code-block">frontend/
+├── pages/
+│   ├── login.html        # Inloggningssida
+│   ├── dashboard.html    # Dashboard
+│   ├── users.html        # Användarhantering
+│   ├── settings.html     # Inställningar
+│   └── upload.html       # Filuppladdning
+├── js/
+│   ├── login.js          # Inloggningslogik
+│   ├── dashboard.js      # Dashboardlogik
+│   ├── users.js          # Användarlogik
+│   ├── theme.js          # Dark mode hantering
+│   └── upload.js         # Filuppladdningslogik
+└── css/
+    ├── main.css          # Huvudstyles
+    ├── login.css         # Inloggningsstyling
+    ├── dashboard.css     # Dashboard styling
+    ├── navbar.css        # Navbar styling
+    ├── theme.css         # Dark mode styling
+    └── users.css         # Användarstyling</pre>
+            </div>
+
+            <div class="card">
+                <h3>Vanliga Filändelser</h3>
+                <ul>
+                    <li><strong>.html</strong> - HTML-sidor (UI layout och struktur)</li>
+                    <li><strong>.js</strong> - JavaScript-filer (interaktivitet och logik)</li>
+                    <li><strong>.css</strong> - Stylesheet (design och layout)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- RUNNING SECTION -->
+        <section id="kora" class="section">
+            <h2>🚀 Köra Applikationen</h2>
+            
+            <div class="card">
+                <h3>Starta backend i en terminal:</h3>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS</div>
+                    <div class="os-tab" data-os="windows">Windows</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block"># Terminal 1 - Backend
+cd /Users/YourName/Desktop/test-portal/backend
+npm start
+
+# Du ska se:
+# Server running on port 3000</pre>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block"># Command Prompt eller PowerShell - Backend
+cd C:\Users\YourName\Desktop\test-portal\backend
+npm start
+
+# Du ska se:
+# Server running on port 3000</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>API Endpoints test:</h3>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS</div>
+                    <div class="os-tab" data-os="windows">Windows</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block"># Testa att servern körs:
+curl http://localhost:3000
+
+# eller öppna i webbläsare:
+# http://localhost:3000</pre>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block"># Testa att servern körs:
+# Öppna webbläsare till:
+# http://localhost:3000
+
+# eller använd PowerShell:
+Invoke-WebRequest http://localhost:3000</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Develop mode (med auto-reload)</h3>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS</div>
+                    <div class="os-tab" data-os="windows">Windows</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block"># Terminal 1 - Backend i dev mode
+cd /Users/YourName/Desktop/test-portal/backend
+npm run dev</pre>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block"># Command Prompt eller PowerShell - Backend i dev mode
+cd C:\Users\YourName\Desktop\test-portal\backend
+npm run dev</pre>
+                </div>
+                
+                <p>Nodemon kommer att starta automatiskt om när du gör ändringar i backend-koden.</p>
+            </div>
+        </section>
+
+        <!-- TESTING SECTION -->
+        <section id="testning" class="section">
+            <h2>🧪 Testning</h2>
+            
+            <div class="card">
+                <h3>Steg 1: Navigera till tests-mappen</h3>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS</div>
+                    <div class="os-tab" data-os="windows">Windows</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block">cd /Users/YourName/Desktop/test-portal</pre>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block">cd C:\Users\YourName\Desktop\test-portal</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Steg 2: Installera Playwright (om ännu inte gjort)</h3>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS</div>
+                    <div class="os-tab" data-os="windows">Windows</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block"># Installera beroenden
+npm install -D @playwright/test
+
+# Installera webbläsare
+npx playwright install chromium</pre>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block"># Installera beroenden
+npm install -D @playwright/test
+
+# Installera webbläsare
+npx playwright install chromium</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Steg 3: Kör tester</h3>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS</div>
+                    <div class="os-tab" data-os="windows">Windows</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block"># Kör alla tester
+npx playwright test
+
+# Kör specifika tester
+npx playwright test tests/e2e/login.spec.ts
+
+# Kör med UI mode
+npx playwright test --ui
+
+# Se test rapport
+npx playwright show-report</pre>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block"># Kör alla tester
+npx playwright test
+
+# Kör specifika tester
+npx playwright test tests/e2e/login.spec.ts
+
+# Kör med UI mode
+npx playwright test --ui
+
+# Se test rapport
+npx playwright show-report</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Test struktur</h3>
+                <pre class="code-block">tests/
+├── e2e/              # End-to-End tester
+│   ├── login.spec.ts
+│   ├── mfa.spec.ts
+│   ├── settings.spec.ts
+│   ├── upload.spec.ts
+│   └── user.spec.ts
+├── api/              # API tester
+│   ├── auth-api.spec.ts
+│   ├── upload-api.spec.ts
+│   └── users-api.spec.ts
+├── pages/            # Page Object Model
+│   ├── LoginPage.ts
+│   ├── DashboardPage.ts
+│   ├── MfaPage.ts
+│   └── ...
+└── fixtures/         # Test data
+    └── testData.ts</pre>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="section">
+            <h2>❓ FAQ - Vanliga Frågor</h2>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h3>Varför får jag "Connection refused" när jag försöker ansluta till Supabase?</h3>
+                    <p><strong>Svar:</strong> Kontrollera att:</p>
+                    <ul>
+                        <li>Du har skapat ett konto på Supabase</li>
+                        <li>Du har skapat ett projekt</li>
+                        <li>Du har kopierat rätt URL och API-nyckel till din <code>.env</code> fil</li>
+                        <li>Din internetanslutning fungerar</li>
+                    </ul>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Varför fungerar inte inloggning?</h3>
+                    <p><strong>Svar:</strong> Kontrollera:</p>
+                    <ul>
+                        <li>Backend servern körs på port 3000</li>
+                        <li>Miljövariabler är korrekt konfigurerade</li>
+                        <li>Du har skapat en användare i Supabase dashboarden</li>
+                        <li>JWT_SECRET i .env är inställd</li>
+                    </ul>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Kan jag köra på Windows?</h3>
+                    <p><strong>Svar:</strong> Ja! Kommandona fungerar på Windows också. Använd Command Prompt eller PowerShell:</p>
+                    <pre class="code-block">cd %USERPROFILE%\Desktop
+git clone https://github.com/joselitan/test-portal.git
+cd test-portal
+cd backend
+npm install
+npm start</pre>
+                    <p>För PowerShell, använd samma kommandon.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Vad är skillnaden mellan `npm start` och `npm run dev`?</h3>
+                    <p><strong>Svar:</strong></p>
+                    <ul>
+                        <li><code>npm start</code> - Kör production mode (node)</li>
+                        <li><code>npm run dev</code> - Kör development mode med auto-reload (nodemon)</li>
+                    </ul>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Kan jag ändra portnummer?</h3>
+                    <p><strong>Svar:</strong> Ja! Uppdatera <code>PORT</code> i din <code>.env</code> fil:</p>
+                    <pre class="code-block">PORT=8080</pre>
+                    <p>Glöm inte att uppdatera frontend ifall du använder ett separat server setup.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Varför ser jag inte mina ändringar i frontend?</h3>
+                    <p><strong>Svar:</strong> Det beror på:</p>
+                    <ul>
+                        <li>Reboota webbläsaren</li>
+                        <li>Rensa cache med <code>Cmd+Shift+R</code> (macOS) eller <code>Ctrl+Shift+R</code> (Windows)</li>
+                        <li>Kontrollera att backend servern körs</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEXT STEPS -->
+        <section class="section">
+            <h2>✨ Nästa Steg</h2>
+            
+            <div class="card">
+                <h3>Grundläggande användning</h3>
+                <ol>
+                    <li>
+                        <span class="os-label">macOS:</span>
+                        <code>cd /Users/YourName/Desktop/test-portal/backend &amp;&amp; npm start</code>
+                        <span class="os-label">Windows:</span>
+                        <code>cd C:\Users\YourName\Desktop\test-portal\backend &amp;&amp; npm start</code>
+                    </li>
+                    <li>Öppna <a href="http://localhost:3000">http://localhost:3000</a> i webbläsaren</li>
+                    <li>Skapa en användare eller logga in med befintlig</li>
+                    <li>Utforska dashboard, användarhantering, filuppladdning</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>Dokumentation</h3>
+                <p>För mer detaljerad information, se:</p>
+                <ul>
+                    <li><a href="../documentation/index.html">Projektdokumentation</a></li>
+                    <li><a href="IMPLEMENTATION_SUMMARY.md">Implementering Sammanfattning</a></li>
+                    <li><a href="LATEST_UPDATES.md">Senaste Uppdateringar</a></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Support</h3>
+                <p>Om du stöter på problem:</p>
+                <ul>
+                    <li>Kontrollera FAQ-sektionen ovan</li>
+                    <li>Läs igenom <code>IMPLEMENTATION_SUMMARY.md</code></li>
+                    <li>Skapa ett issue på GitHub</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Test Portal Installation Guide. Skapat för att hjälpa nya utvecklare komma igång snabbt.</p>
+    </footer>
+</body>
+<script>
+// OS Tab Switcher
+document.querySelectorAll('.os-tabs').forEach(osTabs => {
+    const contentContainer = osTabs.parentElement;
+    
+    osTabs.querySelectorAll('.os-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const os = tab.dataset.os;
+            
+            // Aktivera vald flik
+            osTabs.querySelectorAll('.os-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            
+            // Visa rätt innehåll - sök i samma container
+            const allContent = contentContainer.querySelectorAll('.os-content');
+            allContent.forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            const activeContent = contentContainer.querySelector(`.os-content.${os}-content`);
+            if (activeContent) {
+                activeContent.style.display = 'block';
+            }
+        });
+    });
+    
+    // Aktivera macOS som standard vid sidladdning
+    const defaultTab = osTabs.querySelector('.os-tab[data-os="mac"]');
+    if (defaultTab) {
+        defaultTab.click();
+    }
+});
+</script>
+</html>

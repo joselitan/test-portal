@@ -251,6 +251,8 @@ Production-ready</pre>
 
             <div class="card">
                 <h3>Projektstruktur</h3>
+                <pre class="code-block">test-portal/
+├── backend/                      # Express.js API-server
 │   ├── src/
 │   │   ├── config/              # Konfigurationsfiler
 │   │   │   └── env.js           # Miljövariabler
@@ -296,6 +298,7 @@ Production-ready</pre>
 │       ├── login.css
 │       ├── dashboard.css
 │       ├── navbar.css
+│       ├── theme.css
 │       └── users.css
 │
 ├── tests/                        # Automated testning
@@ -323,7 +326,6 @@ Production-ready</pre>
 │   └── styles.css              # Styling
 │
 └── package.json                # Root package.json
-                </pre>
             </div>
 
             <div class="card">
@@ -837,8 +839,14 @@ Response:
 
             <div class="card">
                 <h3>Installation & Setup</h3>
-                <pre class="code-block">
-# Klona repositoriet
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS</div>
+                    <div class="os-tab" data-os="windows">Windows</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block"># Klona repositoriet
 git clone https://github.com/joselitan/test-portal.git
 cd test-portal
 
@@ -852,23 +860,59 @@ npm run dev
 # Frontend - Öppna i annan terminal
 cd ../frontend
 # Servera med din favorit web-server
-# Exempel: python3 -m http.server 8080
-                </pre>
+# Exempel: python3 -m http.server 8080</pre>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block"># Klona repositoriet
+git clone https://github.com/joselitan/test-portal.git
+cd test-portal
+
+# Backend setup
+cd backend
+npm install
+copy .env.example .env
+# Uppdatera .env med dina Supabase-credentials
+npm run dev
+
+# Frontend - Öppna i annan terminal
+cd ..\frontend
+# Servera med din favorit web-server
+# Exempel: npx http-server . -p 8080</pre>
+                </div>
             </div>
 
             <div class="card">
                 <h3>Körning av Tester</h3>
-                <pre class="code-block">
-# E2E-tester med Playwright
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" data-os="mac">macOS</div>
+                    <div class="os-tab" data-os="windows">Windows</div>
+                </div>
+                
+                <div class="os-content mac-content">
+                    <pre class="code-block"># E2E-tester med Playwright
 npx playwright test
 
 # API-tester
 npx playwright test tests/api/
 
 # Se test-resultat
-npx playwright show-report
-                </pre>
+npx playwright show-report</pre>
+                </div>
+                
+                <div class="os-content windows-content">
+                    <pre class="code-block"># E2E-tester med Playwright
+npx playwright test
+
+# API-tester
+npx playwright test tests/api/
+
+# Se test-resultat
+npx playwright show-report</pre>
+                </div>
             </div>
+        </section>
 
             <div class="card">
                 <h3>Miljövariabler (.env)</h3>
@@ -913,4 +957,37 @@ DATABASE_URL=postgresql://user:password@localhost:5432/test_portal
         <p>&copy; 2024 Test Portal Documentation. Skapat för lärande och praktisering av automatiserad testning.</p>
     </footer>
 </body>
+<script>
+// OS Tab Switcher
+document.querySelectorAll('.os-tabs').forEach(osTabs => {
+    const contentContainer = osTabs.parentElement;
+    
+    osTabs.querySelectorAll('.os-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const os = tab.dataset.os;
+            
+            // Aktivera vald flik
+            osTabs.querySelectorAll('.os-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            
+            // Visa rätt innehåll - sök i samma container
+            const allContent = contentContainer.querySelectorAll('.os-content');
+            allContent.forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            const activeContent = contentContainer.querySelector(`.os-content.${os}-content`);
+            if (activeContent) {
+                activeContent.style.display = 'block';
+            }
+        });
+    });
+    
+    // Aktivera macOS som standard vid sidladdning
+    const defaultTab = osTabs.querySelector('.os-tab[data-os="mac"]');
+    if (defaultTab) {
+        defaultTab.click();
+    }
+});
+</script>
 </html>
