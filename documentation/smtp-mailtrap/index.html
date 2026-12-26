@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMTP & Mailtrap - Test Portal Dokumentation</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">📧 SMTP & Mailtrap</div>
+            <ul class="nav-links">
+                <li><a href="#intro">Introduktion</a></li>
+                <li><a href="#overview">Översikt</a></li>
+                <li><a href="#setup">Setup</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#email">Email-flöde</a></li>
+                <li><a href="#testing">Testning</a></li>
+                <li><a href="#security">Säkerhet</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-content">
+                <h1>SMTP & Mailtrap Integration</h1>
+                <p class="subtitle">Säker och pålitlig e-postleverans för Test Portal</p>
+                <div class="badges">
+                    <span class="badge badge-nodemailer">Nodemailer</span>
+                    <span class="badge badge-mailtrap">Mailtrap</span>
+                    <span class="badge badge-smtp">SMTP</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- INTRO SECTION -->
+        <section id="intro" class="section">
+            <h2>📋 Introduktion</h2>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Vad är SMTP & Mailtrap?</h3>
+                    <p>Test Portal använder SMTP (Simple Mail Transfer Protocol) för att skicka e-postmeddelanden. Vi använder <strong>Mailtrap</strong> som SMTP-sandbox för utveckling och testning.</p>
+                    <ul>
+                        <li><strong>SMTP</strong> - Standardprotokoll för e-postutskick</li>
+                        <li><strong>Nodemailer</strong> - Node.js bibliotek för SMTP</li>
+                        <li><strong>Mailtrap</strong> - Sandbox SMTP-server för testning</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Användningsområden</h3>
+                    <p>E-post används för:</p>
+                    <ul>
+                        <li><strong>Aktivering</strong> - Skicka aktiveringslänkar till nya användare</li>
+                        <li><strong>Authentication</strong> - JWT tokens och verifikation</li>
+                        <li><strong>Meddelanden</strong> - Systemmeddelanden till användare</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- OVERVIEW SECTION -->
+        <section id="overview" class="section">
+            <h2>🏗️ Arkitektur & Översikt</h2>
+            
+            <div class="card">
+                <h3>Service arkitektur</h3>
+                <pre class="code-block">emailService.js
+    └── Skickar e-post via SMTP (Nodemailer)
+         └── Används av:
+              ├── activationEmail.service.js
+              └── Framtida services</pre>
+            </div>
+
+            <div class="card">
+                <h3>Flöde för aktiveringsmejl</h3>
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <div class="step-number">1</div>
+                        <div class="step-desc">Användare registreras med status PENDING</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">2</div>
+                        <div class="step-desc">call sendActivationEmail(userId)</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">3</div>
+                        <div class="step-desc">createActivation() genererar token</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">4</div>
+                        <div class="step-desc">sendEmail() via SMTP</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">5</div>
+                        <div class="step-desc">Mejl visas i Mailtrap sandbox</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Teknologi stack</h3>
+                <div class="tech-grid">
+                    <div class="tech-category">
+                        <h3>SMTP Server</h3>
+                        <div class="tech-list">
+                            <div class="tech-item">
+                                <span class="tech-name">Mailtrap Sandbox</span>
+                                <span class="tech-desc">sboxsmtp.eu.mailtrap.io</span>
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-name">Port</span>
+                                <span class="tech-desc">2525 (TLS)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tech-category">
+                        <h3>Node.js</h3>
+                        <div class="tech-list">
+                            <div class="tech-item">
+                                <span class="tech-name">Nodemailer</span>
+                                <span class="tech-desc">6.9.7+</span>
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-name">dotenv</span>
+                                <span class="tech-desc">Miljövariabler</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tech-category">
+                        <h3>E-post</h3>
+                        <div class="tech-list">
+                            <div class="tech-item">
+                                <span class="tech-name">From</span>
+                                <span class="tech-desc">noreply@testportal.local</span>
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-name">Format</span>
+                                <span class="tech-desc">Text/plain</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETUP SECTION -->
+        <section id="setup" class="section">
+            <h2>⚙️ Setup & Konfiguration</h2>
+            
+            <div class="card">
+                <h3>Installera Nodemailer</h3>
+                <pre class="code-block"># Backend
+cd backend
+npm install nodemailer</pre>
+                <p><strong>Versión:</strong> 10.6.7 (aktuell)</p>
+            </div>
+
+            <div class="card">
+                <h3>Konfigurera .env fil</h3>
+                <pre class="code-block"># Mailtrap SMTP Configuration
+SMTP_HOST=sandbox.smtp.eu.mailtrap.io
+SMTP_PORT=2525
+SMTP_USER=f6cf75f55fb3c3
+SMTP_PASS=c923ba0833b194
+SMTP_FROM=noreply@testportal.local</pre>
+
+                <div class="note">
+                    <strong>💡 Notera:</strong>
+                    <ul>
+                        <li>Använd <strong>aldrig</strong> riktiga e-postuppgifter i koden</li>
+                        <li>Dessa värden ska aldrig pushas till Git (redan i .gitignore)</li>
+                        <li>Byt ut värdena med dina egna Mailtrap credentials</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Testa SMTP anslutning</h3>
+                <pre class="code-block"># Från backend mappen
+node src/services/emailService.js</pre>
+                <p>Detta testar att SMTP anslutningen fungerar.</p>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services" class="section">
+            <h2>🔧 Services</h2>
+            
+            <div class="card">
+                <h3>emailService.js</h3>
+                <p>Grundläggande e-postfunktionalitet med Nodemailer.</p>
+                
+                <h4>Metod: sendEmail(to, subject, text)</h4>
+                <pre class="code-block">const { sendEmail } = require('./services/emailService');
+
+await sendEmail(
+    'user@example.com',
+    'Test Portal - Aktivera ditt konto',
+    'Välkommen till Test Portal!'
+);</pre>
+
+                <h4>Konfiguration</h4>
+                <pre class="code-block">const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,      // sandbox.smtp.eu.mailtrap.io
+    port: Number(process.env.SMTP_PORT),  // 2525
+    secure: false,                     // TLS krävs
+    requireTLS: true,
+    auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
+    }
+});</pre>
+            </div>
+
+            <div class="card">
+                <h3>activationEmail.service.js</h3>
+                <p>Skickar aktiveringsmejl till nya användare.</p>
+                
+                <h4>Metod: sendActivationEmail(userId)</h4>
+                <pre class="code-block">const { sendActivationEmail } = require('./services/activationEmail.service');
+
+// Skickar aktiveringsmejl till en användare
+const result = await sendActivationEmail(userId);
+
+console.log(result.success);  // true
+console.log(result.message);  // "Aktiveringsmejl skickat"</pre>
+
+                <h4>Hur det fungerar:</h4>
+                <ol>
+                    <li>Hämtar användarens email från databasen</li>
+                    <li>Genererar en säker aktiveringstoken</li>
+                    <li>Skapar en 24-timmars giltig länk</li>
+                    <li>Skickar mejlet via emailService</li>
+                    <li>Returnerar resultat utan originaltoken</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>activation.service.js</h3>
+                <p>Genererar och hanterar aktiveringstoken.</p>
+                
+                <h4>token generering</h4>
+                <pre class="code-block">const token = crypto.randomBytes(32).toString('hex');
+const tokenHash = crypto
+    .createHash('sha-256')
+    .update(token)
+    .digest('hex');</pre>
+
+                <h4>Token information</h4>
+                <ul>
+                    <li><strong>Längd:</strong> 64 tecken (32 bytes hex)</li>
+                    <li><strong>Giltighet:</strong> 24 timmar</li>
+                    <li><strong>Algoritm:</strong> SHA-256</li>
+                    <li><strong>Säkerhet:</strong> Endast hash sparas i DB</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- EMAIL FLOW SECTION -->
+        <section id="email" class="section">
+            <h2>✉️ Email-flöde</h2>
+            
+            <div class="card">
+                <h3>Exempel på aktiveringsmejl</h3>
+                <div class="email-template">
+                    <h4>Från:</h4>
+                    <p>"Test Portal" &lt;noreply@testportal.local&gt;</p>
+                    
+                    <h4>Till:</h4>
+                    <p><span id="email-to">user@example.com</span></p>
+                    
+                    <h4>Ämne:</h4>
+                    <p>Test Portal - Aktivera ditt konto</p>
+                    
+                    <h4>Innehåll:</h4>
+                    <pre class="code-block">Välkommen till Test Portal!
+
+Ett konto har skapats åt dig.
+
+För att aktivera ditt konto, öppna följande länk:
+
+http://localhost:3000/activate?token=TOKEN_HERE
+
+Länken är giltig i 24 timmar.
+
+Om du inte känner igen registreringen kan du ignorera detta mejl.
+
+Med vänliga hälsningar,
+Test Portal</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Mailtrap sandbox visning</h3>
+                <p>När du skickar ett mejl via Mailtrap:</p>
+                <ol>
+                    <li>Mejlet visas i din Mailtrap inbox</li>
+                    <li>Du kan förhandsgranska innehållet</li>
+                    <li>Testa olika e-postscenarier</li>
+                    <li>Kontrollera HTML/Text formatering</li>
+                </ol>
+                
+                <div class="note">
+                    <strong>🔒 Säkerhet:</strong> Mejl visas inte i Mailtrap för riktiga e-postadresser. Använd testmejl som <code>test@example.com</code>.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Active Record: account_activations</h3>
+                <p>Databastabell för att lagra aktiveringsdata.</p>
+                
+                <pre class="code-block">CREATE TABLE account_activations (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_id UUID REFERENCES users(id),
+    token_hash TEXT NOT NULL,
+    expires_at TIMESTAMPTZ NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);</pre>
+
+                <h4>Fält beskrivning:</h4>
+                <ul>
+                    <li><code>user_id</code> - Länkar till användaren</li>
+                    <li><code>token_hash</code> - SHA-256 hash av token</li>
+                    <li><code>expires_at</code> - 24 timmar från skapande</li>
+                    <li><code>created_at</code> - Automatisk timestamp</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- TESTING SECTION -->
+        <section id="testing" class="section">
+            <h2>🧪 Testning</h2>
+            
+            <div class="card">
+                <h3>Testa aktiveringsmejl</h3>
+                <p>Skapa en testanvändare med status <code>PENDING</code> i databasen.</p>
+                
+                <h4>Steg 1: Hämta user ID</h4>
+                <pre class="code-block"># I Supabase SQL Editor
+SELECT id, email, status FROM users WHERE status = 'PENDING' LIMIT 1;</pre>
+
+                <h4>Steg 2: Uppdatera .env</h4>
+                <pre class="code-block"># Add to backend/.env
+TEST_ACTIVATION_USER_ID=your-user-id-here</pre>
+
+                <h4>Steg 3: Kör testet</h4>
+                <pre class="code-block"># Från backend mappen
+node src/testActivationEmail.js</pre>
+            </div>
+
+            <div class="card">
+                <h3>Testa SMTP direkt</h3>
+                <pre class="code-block">const { sendEmail } = require('./services/emailService');
+
+(async () => {
+    try {
+        await sendEmail(
+            'test@example.com',
+            'Test mejl',
+            'Detta är ett testmejl!'
+        );
+        console.log('Mejlet skickades!');
+    } catch (error) {
+        console.error('Fel:', error.message);
+    }
+})();</pre>
+            </div>
+
+            <div class="card">
+                <h3>Verifiera i Mailtrap</h3>
+                <ol>
+                    <li>Gå till din Mailtrap sandbox</li>
+                    <li>Klicka på "Inbox"</li>
+                    <li>Mejlet ska dyka upp här</li>
+                    <li>Klicka för att förhandsgranska</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- SECURITY SECTION -->
+        <section id="security" class="section">
+            <h2>🔒 Säkerhet</h2>
+            
+            <div class="card">
+                <h3>Best practices</h3>
+                <ul>
+                    <li><strong>Environment variables</strong> - Alltid använd .env för SMTP credentials</li>
+                    <li><strong>Token hashing</strong> - Aldrig lagra raka tokens i databasen</li>
+                    <li><strong>Token expiry</strong> - 24 timmar är rimligt</li>
+                    <li><strong>One-time use</strong> - Token ska bara gå att använda en gång</li>
+                    <li><strong>Email validation</strong> - Verifiera email format innan skickning</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Mailtrap sandbox säkerhet</h3>
+                <p>Mailtrap är designat för utveckling:</p>
+                <ul>
+                    <li><strong>隔离</strong> - Inget mejl går ut till riktiga mejl</li>
+                    <li><strong>Inspektion</strong> - Du kan se allt som skickas</li>
+                    <li><strong>Testa felsituationer</strong> - Testa olika scenarios</li>
+                </ul>
+
+                <div class="note">
+                    <strong>⚠️ Viktigt:</strong> Byt till riktig SMTP (SendGrid, Mailgun, etc.) för production!
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Felhantering</h3>
+                <pre class="code-block">try {
+    await sendEmail(to, subject, text);
+} catch (error) {
+    console.error('SMTP Error:', error.message);
+    
+    // Logga för support
+    logger.error('Email send failed', {
+        to,
+        subject,
+        error: error.message
+    });
+    
+    throw new Error('Kunde inte skicka mejl');
+}</pre>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="section">
+            <h2>❓ FAQ</h2>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h3>Vad är Mailtrap och varför använder vi det?</h3>
+                    <p><strong>Svar:</strong> Mailtrap är en SMTP-sandbox för utveckling. Det fungerar som en "fångst" för e-post så du kan testa utan att skicka riktiga mejl. Det är perfekt för:</p>
+                    <ul>
+                        <li>Testa e-post flöden utan spam</li>
+                        <li>Förhandsgranska mejl innan production</li>
+                        <li>Testa olika e-postscenarier</li>
+                        <li>Debugga e-post problem</li>
+                    </ul>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Kan jag använda andra SMTP-tjänster?</h3>
+                    <p><strong>Svar:</strong> Ja! Du kan byta till vilken SMTP-tjänst som helst:</p>
+                    <ul>
+                        <li><strong>SendGrid</strong> - Popular för production</li>
+                        <li><strong>Mailgun</strong> - Bättre priser för hög volym</li>
+                        <li><strong>Amazon SES</strong> - Bra för AWS användare</li>
+                        <li><strong>Postmark</strong> - Fokuserad på deliverability</li>
+                    </ul>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Varför får jag SMTP-fel?</h3>
+                    <p><strong>Svar:</strong> Kontrollera:</p>
+                    <ul>
+                        <li>Dina SMTP credentials i .env är korrekta</li>
+                        <li>SMTP_HOST, PORT, USER och PASS är rätt</li>
+                        <li>Din internetanslutning fungerar</li>
+                        <li>Mailtrap kontot är aktivt</li>
+                    </ul>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Hur ofta bör jag byta SMTP credentials?</h3>
+                    <p><strong>Svar:</strong> Regelmässigt för säkerhet:</p>
+                    <ul>
+                        <li><strong>Utveckling:</strong> Varje 3-6 månader</li>
+                        <li><strong>Production:</strong> Varje 3 månader</li>
+                        <li><strong>Efter säkerhetsincident:</strong> Omedelbart</li>
+                    </ul>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Kan jag testa HTML e-post med Mailtrap?</h3>
+                    <p><strong>Svar:</strong> Ja! Nodemailer stödjer HTML:</p>
+                    <pre class="code-block">await sendEmail(
+    'test@example.com',
+    'HTML Email',
+    '<h1>Välkommen!</h1><p>Ditt konto är aktivt.</p>'
+);</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEXT STEPS -->
+        <section class="section">
+            <h2>✨ Nästa Steg</h2>
+            
+            <div class="card">
+                <h3>Implementerade funktioner</h3>
+                <ul>
+                    <li>✅ SMTP integration med Mailtrap</li>
+                    <li>✅ Aktiveringsmejl med token</li>
+                    <li>✅ 24-timmars giltighet</li>
+                    <li>✅ Token hashing i databas</li>
+                    <li>✅ Felhantering och loggning</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Framtida förbättringar</h3>
+                <ul>
+                    <li>📧 HTML e-postmallar</li>
+                    <li>📧 E-post template engine (Handlebars)</li>
+                    <li>📧 BCC för backup mottagare</li>
+                    <li>📧 Retry logic för misslyckade skickningar</li>
+                    <li>📧 E-post statistics & analytics</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Dokumentation</h3>
+                <p>För mer information:</p>
+                <ul>
+                    <li><a href="../index.html">Huvuddokumentation</a></li>
+                    <li><a href="https://nodemailer.com/" target="_blank">Nodemailer Dokumentation</a></li>
+                    <li><a href="https://mailtrap.io/" target="_blank">Mailtrap Dokumentation</a></li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Test Portal SMTP & Mailtrap Documentation. Skapat för att dokumentera e-postintegrationen.</p>
+    </footer>
+</body>
+<script>
+// OS Tab Switcher (om används i framtida uppdateringar)
+document.querySelectorAll('.os-tabs').forEach(osTabs => {
+    const contentContainer = osTabs.parentElement;
+    
+    osTabs.querySelectorAll('.os-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const os = tab.dataset.os;
+            
+            osTabs.querySelectorAll('.os-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            
+            const allContent = contentContainer.querySelectorAll('.os-content');
+            allContent.forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            const activeContent = contentContainer.querySelector(`.os-content.${os}-content`);
+            if (activeContent) {
+                activeContent.style.display = 'block';
+            }
+        });
+    });
+    
+    const defaultTab = osTabs.querySelector('.os-tab[data-os="mac"]');
+    if (defaultTab) {
+        defaultTab.click();
+    }
+});
+</script>
+</html>
