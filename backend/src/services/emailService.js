@@ -1,3 +1,22 @@
+/**
+ * Email Service - SMTP Integration
+ * 
+ * Använder Nodemailer för att skicka e-post via SMTP.
+ * I utveckling använder vi Mailtrap sandbox (sandbox.smtp.eu.mailtrap.io:2525).
+ * 
+ * För production: Byt SMTP_HOST till din riktiga SMTP-tjänst (SendGrid, Mailgun, etc.)
+ * 
+ * Miljövariabler som krävs:
+ * - SMTP_HOST: SMTP server address
+ * - SMTP_PORT: SMTP port (2525 för Mailtrap sandbox)
+ * - SMTP_USER: SMTP username
+ * - SMTP_PASS: SMTP password
+ * - SMTP_FROM: Avsändare (ex: noreply@testportal.local)
+ * 
+ * @see https://nodemailer.com/ - Nodemailer dokumentation
+ * @see https://mailtrap.io/ - Mailtrap documentation
+ */
+
 const nodemailer = require('nodemailer');
 
 // SMTP configuration

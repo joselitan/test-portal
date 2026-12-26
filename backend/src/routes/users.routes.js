@@ -19,8 +19,9 @@ router.get('/:id', getUser);
 
 router.post(
   '/',
-  authMiddleware, 
-  createUser
+  authMiddleware, // Kontrollera att användaren är inloggad.
+  authorize(1),   // Endast administratörer får skapa användare.
+  createUser      // Skapa användaren när kontrollerna passerat.
 );
 
 router.put(

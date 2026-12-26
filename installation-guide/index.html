@@ -10,6 +10,11 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="logo">🛠️ Installationsguide</div>
+            <div class="hamburger" aria-label="Meny">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
             <ul class="nav-links">
                 <li><a href="#intro">Introduktion</a></li>
                 <li><a href="#krav">Förutsättningar</a></li>
@@ -637,5 +642,24 @@ document.querySelectorAll('.os-tabs').forEach(osTabs => {
         defaultTab.click();
     }
 });
+
+// Hamburger Meny
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('active');
+    });
+    
+    // Stäng meny när en länk klickas
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+        });
+    });
+}
 </script>
 </html>

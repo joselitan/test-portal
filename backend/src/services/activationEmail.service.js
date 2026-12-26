@@ -1,3 +1,12 @@
+/**
+ * Activation Email Service
+ * 
+ * Skickar aktiveringsmejl till nya användare via SMTP.
+ * Använder emailService för att skicka mejlen.
+ * 
+ * @see emailService.js - Grundläggande SMTP funktion
+ */
+
 const { createActivation } = require('./activation.service');
 const { sendEmail } = require('./emailService');
 const supabaseAdmin = require('./supabaseAdmin.service');
