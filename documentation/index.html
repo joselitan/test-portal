@@ -85,9 +85,26 @@
                 </div>
 
                 <div class="card">
-                    <h3>Aktuell Status</h3>
-                    <p>Projektet är i <strong>PRODUKTION-KLAR STATUS</strong>. Senaste uppdateringar (12 timmar):</p>
+                    <h3>Senaste Uppdateringar (Phase 7.2.4)</h3>
                     <ul>
+                        <li><strong>Argon2id Integration</strong> - Säkrare lösenordshashing än bcrypt</li>
+                        <li><strong>Account Status Validation</strong> - Endast aktiverade konton får logga in</li>
+                        <li><strong>SMTP & Mailtrap</strong> - E-postmeddelanden via sandbox för testning</li>
+                        <li><strong>Activation Emails</strong> - 24-timmars giltiga aktiveringslänkar</li>
+                        <li><strong>Token Hashing</strong> - Endast hash sparades i databasen (säkerhet)</li>
+                        <li><strong>Supabase Admin</strong> - Admin-klient för aktiveringshantering</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Aktuell Status</h3>
+                    <p>Projektet är i <strong>PRODUKTION-KLAR STATUS</strong>. Senaste uppdateringar:</p>
+                    <ul>
+                        <li>✅ <strong>Phase 7.2.4.5</strong> - Argon2id password verification och account status validation</li>
+                        <li>✅ <strong>Phase 7.2.4.4</strong> - Argon2id password hashing för user registration</li>
+                        <li>✅ <strong>Phase 7.2.4.3</strong> - Account activation token storage</li>
+                        <li>✅ <strong>Phase 7.2.4.2</strong> - Account activation emails via Mailtrap Sandbox</li>
+                        <li>✅ <strong>Phase 7.2.4.1</strong> - SMTP integration foundation</li>
                         <li>✅ Grundläggande CRUD-funktionalitet</li>
                         <li>✅ Användarautentisering och auktorisering</li>
                         <li>✅ Rollbaserad åtkomstkontroll</li>
@@ -96,6 +113,8 @@
                         <li>✅ <strong>Express-server integrering</strong> - Frontend serverad via URL</li>
                         <li>✅ <strong>JWT Authentication</strong> - Full implementation</li>
                         <li>✅ <strong>Full webbapplikation</strong> - Unified server architecture</li>
+                        <li>✅ <strong>Argon2id</strong> - Modern säker lösenordshashing</li>
+                        <li>✅ <strong>SMTP & Mailtrap</strong> - E-postmeddelanden via sandbox</li>
                         <li>⏳ E2E-tester (parad för implementering)</li>
                         <li>⏳ API-testrammer</li>
                         <li>⏳ CI/CD-pipeline</li>
@@ -153,6 +172,10 @@
                         <div class="tech-item">
                             <span class="tech-name">Nodemailer v10.6.7</span>
                             <span class="tech-desc">SMTP e-post bibliotek</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">Argon2 v0.45.3</span>
+                            <span class="tech-desc">Lösenordshashing (säkrare än bcrypt)</span>
                         </div>
                     </div>
                 </div>
@@ -245,8 +268,12 @@
                             <span class="tech-desc">Rollbaserad auktorisering</span>
                         </div>
                         <div class="tech-item">
-                            <span class="tech-name">Password Hashing</span>
-                            <span class="tech-desc">Bcrypt-kryptering</span>
+                            <span class="tech-name">Argon2id</span>
+                            <span class="tech-desc">Modern lösenordshashing (0.45.3)</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-name">Bcrypt</span>
+                            <span class="tech-desc">Lösenordskryptering (bakåtkompatibilitet)</span>
                         </div>
                     </div>
                 </div>
@@ -506,7 +533,8 @@ Production-ready</pre>
                     <ul>
                         <li>E-mail och lösenord-baserad inloggning</li>
                         <li>JWT-baserad sessionshantering</li>
-                        <li>Secure password hashing med Bcrypt</li>
+                        <li><strong>Argon2id</strong> - Modern lösenordshashing (säkrare än bcrypt)</li>
+                        <li>Kontot måste vara aktiverat för inloggning</li>
                         <li>MFA-support (Multi-Factor Authentication)</li>
                         <li>Token refresh-mekanismer</li>
                     </ul>
